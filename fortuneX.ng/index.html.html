@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortuneX Main</title>
+    <link rel="shortcut icon" href="images/f2.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+ /* ============================= */
+/* General Page Styling */
+/* ============================= */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.page-section {
+  display: none; /* Hide all pages by default */
+  padding: 20px;
+}
+
+/* ============================= */
+/* Bottom Navigation Styling */
+/* ============================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  background-color: rgba(255, 165, 0, 0.95); /* orange */
+  padding: 10px 15px;
+  border-radius: 50px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  flex-wrap: wrap;
+}
+
+.bottom-nav button {
+  border: none;
+  background-color: #ff8c00;
+  color: #fff;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bottom-nav button:hover {
+  background-color: #ffa500;
+  transform: translateY(-2px);
+}
+
+.bottom-nav button.active {
+  background-color: #ff4500;
+}
+
+/* ============================= */
+/* Responsive Adjustments */
+/* ============================= */
+@media (max-width: 768px) {
+  .bottom-nav {
+    bottom: 5px;
+    gap: 5px;
+    padding: 8px 10px;
+  }
+
+  .bottom-nav button {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}
+
+    </style>
+</head>
+<body>
+
+
+<section id="onboard">
+    <!-- onboard.html content starts -->
+    <style>
+        /* --- Minimal CSS Reset --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            font-size: 100%;
+            font: inherit;
+            vertical-align: baseline;
+        }
+        body {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+        }
+        input, button {
+            font-family: inherit;
+            font-size: inherit;
+             }
+
+        /* --- Root Variables for Theming --- */
+        :root {
+            /* Colors from image analysis */
+            --bg-page-light: #F8F8F8; 
+            --card-bg-white: #FFFFFF; 
+            --logo-red: #C82C2F;
+            --input-border-light: #E0E0E0;
+            --input-text-dark: #333333; 
+            --placeholder-color: #A9A9A9; 
+            --button-gradient-start: #FF6600; 
+            --button-gradient-end: #CC0000; 
+            --button-text-white: #FFFFFF;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-button: rgba(204, 0, 0, 0.3); 
+            
+            /* Spacing & Sizing */
+            --card-max-width: 360px; 
+            --card-padding: 30px;
+            --input-height: 48px;
+            --input-border-radius: 8px;
+            --button-height: 52px;
+            --button-border-radius: 10px;
+            --input-spacing: 16px; 
+            --logo-margin-bottom: 20px;
+
+            /* Fonts */
+            --font-main: 'Poppins', sans-serif;
+            --font-size-base: 16px;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+        }
+
+        /* --- Body and Page Layout --- */
+        body {
+            background-color: var(--bg-page-light);
+            font-family: var(--font-main);
+            color: var(--input-text-dark); 
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+            min-height: 100vh;
+            padding: 20px; 
+        }
+
+        /* --- Main Content Card --- */
+        .signup-card {
+            background-color: var(--card-bg-white);
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px var(--shadow-light);
+            max-width: var(--card-max-width);
+            width: 100%;
+            padding: var(--card-padding);
+            text-align: center;
+        }
+
+        /* --- Logo and Title --- */
+        .logo-section {
+            margin-bottom: var(--logo-margin-bottom);
+        }
+        .logo-section img {
+            max-width: 80px; 
+            height: auto;
+            margin: 0 auto 10px auto; 
+            display: block;
+        }
+        .logo-section h1 {
+            font-size: 1.8em; 
+            font-weight: 700;
+            color: var(--logo-red);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Form Styling --- */
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--input-spacing);
+        }
+
+        .form-field input {
+            width: 100%;
+            height: var(--input-height);
+            padding: 0 15px;
+            border: 1px solid var(--input-border-light);
+            border-radius: var(--input-border-radius);
+            font-size: 1em;
+            color: var(--input-text-dark);
+            background-color: var(--card-bg-white); 
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-field input:focus {
+            border-color: var(--button-gradient-start); 
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2);
+            outline: none;
+        }
+
+        .form-field input::placeholder {
+            color: var(--placeholder-color);
+            opacity: 1; 
+        }
+
+        /* --- Submit Button --- */
+        .submit-button {
+            width: 100%;
+            height: var(--button-height);
+            padding: 0 20px;
+            margin-top: var(--input-spacing) + 10px; /* Space above button */
+            border: none;
+            border-radius: var(--button-border-radius);
+            background: linear-gradient(90deg, var(--button-gradient-start), var(--button-gradient-end));
+            color: var(--button-text-white);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+            box-shadow: 0 8px 20px var(--shadow-button);
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(90deg, #f57f09);
+            box-shadow: 0 10px 25px rgba(204, 0, 0, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px var(--shadow-button);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 400px) {
+            .signup-card {
+                padding: 25px 20px;
+                border-radius: 15px;
+            }
+            .logo-section h1 {
+                font-size: 1.6em;
+            }
+            .form-field input {
+                height: 45px;
+                font-size: 0.95em;
+            }
+            .submit-button {
+                height: 50px;
+                font-size: 1em;
+                margin-top: 20px;
+            }
+        }
+    </style>
+
+    <div class="signup-card">
+        <div class="logo-section">
+            <img src="images/f2.png" alt="FortuneX Logo">
+        </div>
+        
+        <form class="signup-form" method="POST" onsubmit="showPage('dashboard'); return false;">
+            <div class="form-field">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+            </div>
+            <div class="form-field">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="form-field">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-field">
+                <input type="password" name="password" placeholder="Create Password" required>
+            </div>
+            <div class="form-field">
+                <input type="text" name="country" placeholder="Country" required>
+            </div>
+            
+            <button type="submit" class="submit-button">Sign Up Now</button>
+        </form>
+    </div>
+    <!-- onboard.html content ends -->
+</section>
+
+
+    <section id="payment" class="page-section">
+      <style>
+        /* --- CSS Reset & Variables --- */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0; }
+        body { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+        a { text-decoration: none; color: inherit; }
+        
+        :root {
+            --bg-light: #f0f0f0; 
+            --card-bg-light: #ffffff; 
+            --card-bg-alt: #fff3f3; 
+            --primary-red: #ff0000; 
+            --accent-orange: #ffa500; 
+            --text-dark: #120202; 
+            --text-secondary-dark: #333333; 
+            --button-gradient-start: #ff4500; 
+            --button-gradient-end: #cc0000;   
+            --font-family: 'Poppins', sans-serif;
+            --notification-bg: #d9534f; 
+            --border-light: #e0e0e0;
+            --link-color: #007bff; 
+            --placeholder-color: rgba(51, 51, 51, 0.55); 
+
+            /* Specific colors for Secure Payment Portal (matching the image) */
+            --portal-bg: #120202; 
+            --portal-title-color: #FFD700; 
+            --timer-color: #FF0000; 
+            --portal-text-color: #F0F0F0; 
+        }
+
+        /* --- Body and Layout --- */
+        body {
+            background-color: var(--bg-light);
+            font-family: var(--font-family);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem; 
+        }
+        .lock-icon {
+            color: var(--primary-red);
+            margin-bottom: 0.5rem; 
+        }
+        .info-box { width: 100%; 
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+        .info-box.yellow {
+            background-color: var(--accent-orange); 
+            color: var(--text-dark);
+            box-shadow: 0 4px 10px rgba(255, 165, 0, 0.2);
+             }
+        
+        .main-payment-card {
+            background-color: var(--card-bg-light); 
+            border: 1px solid var(--border-light); 
+            border-radius: 16px; 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+            padding: 1.5rem; 
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; 
+        }
+
+        .account-box { 
+            width: 100%; 
+            padding: 1.75rem 1.5rem;
+            border-radius: 16px; 
+            display: flex; flex-direction: column; align-items: center; 
+            gap: 0.75rem;
+            color: var(--text-dark);
+            border: 1px solid var(--border-light); 
+            background-color: var(--card-bg-light); 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+            transition: opacity 0.5s ease, transform 0.5s ease, height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+        }
+        .account-box.hidden { 
+            opacity: 0;
+            height: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            transform: translateY(20px);
+        }
+        
+        .account-box .merchant-title {
+            font-size: 1.1rem;
+            font-weight: 700; 
+            color: var(--text-dark);
+            margin-bottom: 0.25rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px; 
+            opacity: 0.9; 
+            }
+        .account-box .bank-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-red); 
+            }
+        .account-box .account-number-wrapper {
+            display: flex;
+            align-items: center; 
+            gap: 0.75rem; 
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease; 
+            }
+        .account-box .account-number-wrapper:hover {
+            background-color: rgba(255, 0, 0, 0.05); 
+            }
+        .account-box .account-number { 
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 2px; 
+            color: var(--accent-orange);
+             }
+        .account-box .copy-icon svg { 
+            width: 24px;
+            height: 24px;
+            fill: var(--text-secondary-dark);
+            opacity: 0.8;
+             }
+        .account-box .account-name { 
+            font-size: 1rem; 
+            font-weight: 600; 
+            color: var(--text-secondary-dark); 
+        }
+        .instruction-text { 
+            font-size: 0.95rem; color: var(--text-secondary-dark); 
+            text-align: center; 
+            transition: opacity 0.5s ease, transform 0.5s ease, height 0.5s ease, margin 0.5s ease;
+        }
+        .instruction-text.hidden {
+             opacity: 0;
+             height: 0;
+             margin: 0;
+             overflow: hidden;
+             transform: translateY(10px);
+        }
+        .verify-button {
+            width: 100%;
+            padding: 1rem; 
+            border: none; 
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--button-gradient-start), var(--button-gradient-end));
+            color: var(--card-bg-light); 
+            font-size: 1.1rem; 
+            font-weight: 600; 
+            text-align: center;
+            cursor: pointer; 
+            transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            margin-top: 1.25rem; 
+        }
+        .verify-button:hover {
+            background: linear-gradient(90deg, #ff6f26, #e60000); 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+             }
+        .verify-button:active {
+            transform: scale(0.98); 
+            box-shadow: 0 2px 10px rgba(255, 0, 0, 0.2);
+             }
+        .verify-button.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            pointer-events: none;
+            box-shadow: none;
+            filter: grayscale(1);
+        }
+        
+        /* --- Copy Notification --- */
+        #copy-notification { 
+            position: fixed;
+             bottom: 2rem; 
+            left: 50%;
+            transform: translateX(-50%); 
+            background-color: #3a2d5c; 
+            color: var(--card-bg-light); 
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem; 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease; 
+            z-index: 1000; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); 
+        }
+        #copy-notification.show {
+            opacity: 1; 
+            visibility: visible; 
+        }
+
+        /* --- SOCIAL PROOF NOTIFICATION STYLES --- */
+        #socialProofNotification {
+            position: fixed;
+            top: 100px; 
+            left: 20px;
+            background-color: var(--card-bg-light); 
+            border-radius: 8px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-100%) scale(0.9); 
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 1500; 
+            border-left: 4px solid var(--accent-orange); 
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--text-secondary-dark); 
+            max-width: 280px; 
+            text-align: left;
+        }
+        #socialProofNotification.show { 
+            opacity: 1; 
+            transform: translateX(0) scale(1); 
+            visibility: visible; 
+        }
+        #socialProofNotification.hide { 
+            opacity: 0; 
+            transform: translateX(-100%) scale(0.9); 
+            visibility: hidden; 
+        }
+        .social-name { 
+            font-weight: 700;
+            color: var(--accent-orange); 
+        } 
+        .social-plan { 
+            font-weight: 600;
+            color: var(--text-dark);
+        } 
+        .social-amount {
+            font-weight: 600;
+            color: var(--primary-red); 
+        } 
+        .social-time { 
+            font-size: 0.8em;
+            color: #888;
+            display: block; 
+            margin-top: 3px; 
+        } 
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); 
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 2000; 
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background-color: var(--card-bg-light); 
+            color: var(--text-dark); 
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 90%;
+            width: 450px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3); 
+            position: relative;
+            animation: fadeInScale 0.3s ease-out;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 18px;
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-secondary-dark); 
+            transition: color 0.2s;
+        }
+        .modal-close-btn:hover {
+            color: var(--primary-red); 
+        }
+
+        .modal-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary-dark); 
+        }
+        .modal-content strong {
+            color: var(--primary-red); 
+            font-weight: 700;
+        }
+        .modal-content .disclaimer-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary-dark); 
+        }
+        .modal-content .verify-button { 
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        /* --- SECURE PAYMENT PORTAL STYLES --- */
+        .payment-portal-section {
+            background-color: var(--portal-bg); 
+            padding: 1rem 0.8rem; 
+            border-radius: 10px; 
+            text-align: center;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5); 
+            position: relative;
+            overflow: hidden; 
+            width: 100%;
+        }
+        .payment-portal-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px; 
+            background-color: var(--accent-orange); 
+        }
+        .payment-portal-section h2 {
+            font-size: 1.2rem; 
+            font-weight: 700;
+            color: var(--portal-title-color); 
+            margin-bottom: 0.8rem; 
+        }
+        .payment-portal-section .timer-prompt {
+            font-size: 0.9rem; 
+            font-weight: 600;
+            color: var(--timer-color); 
+            margin-bottom: 0.3rem; 
+        }
+        .payment-portal-section #countdown-timer {
+            font-family: monospace; 
+            font-size: 2rem; 
+            font-weight: 700;
+            color: var(--timer-color); 
+            margin-bottom: 1rem; 
+        }
+        .payment-portal-section .portal-info-text {
+            font-size: 0.85rem; 
+            line-height: 1.4; 
+            color: var(--portal-text-color); 
+        }
+        .timer-expired-text {
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: var(--timer-color); 
+            margin-bottom: 0.8rem;
+        }
+        .timer-expired-subtext {
+            font-size: 0.85rem; 
+            color: var(--portal-text-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Lock Icon -->
+        <div class="lock-icon">
+            <i style="font-size: 40px;" class="fa fa-lock"></i>
+        </div>
+
+        <!-- Orange Info Box -->
+        <div class="info-box yellow">
+            To get your FortuneX Epin and activate your account, kindly make a transfer of exactly ₦7,500 or ₦14,500 to any of the accounts below.
+        </div>
+        
+        <!-- Main Payment Content Card -->
+        <div class="main-payment-card">
+            <!-- Secure Payment Portal Section -->
+            <div class="payment-portal-section">
+                <h2>Secure Payment Portal</h2>
+                <p class="timer-prompt" id="timer-prompt">Complete payment within:</p>
+                <div id="countdown-timer">10:00</div>
+                <p class="portal-info-text">
+                    Complete your transaction safely. <br>
+                    Your account will be activated instantly after payment confirmation.
+                </p>
+            </div>
+
+            <!-- ACCOUNT DETAILS CONTAINER -->
+            <div id="payment-account-details-group">
+                <!-- ACCOUNT 1 -->
+                <div class="account-box" id="account1-details">
+                    <p class="merchant-title">FortuneX Account</p>
+                    <p class="bank-name">UBA</p>
+                    <div class="account-number-wrapper" data-copy-text="00000000000">
+                        <span class="account-number">00000000000</span>
+                        <span class="copy-icon">
+                            <i style="color:#FF0000" class="fa-solid fa-copy"></i>
+                        </span>
+                    </div>
+                    <p class="account-name">FX  VENTURES - FORTUNEX</p>
+                </div>
+
+                <!-- ACCOUNT 2 - NOW FULLY ACTIVE AND DISPLAYED -->
+                <div class="account-box" id="account2-details">
+                    <p class="merchant-title">FORTUNEX ACCOUNT 2</p>
+                    <p class="bank-name">UBA</p>
+                    <div class="account-number-wrapper" data-copy-text="00000000000">
+                        <span class="account-number">00000000000</span>
+                        <span class="copy-icon">
+                            <i style="color:#FF0000" class="fa-solid fa-copy"></i>
+                        </span>
+                    </div>
+                    <p class="account-name">BIG ASHTON VENTURES - FORTUNEXREGISTER</p>
+                    <P class="account-name">(FortuneX Plus = 14,000XAF)(FortuneX Starter = 7,000XAF)</P>
+                </div>
+                 
+            </div>
+
+            <!-- Instruction Text -->
+            <p class="instruction-text" id="instruction-text">Once transfer is complete, click the button below to verify your payment and activate your account.</p>
+        </div>
+        
+        <!-- Verification Button  -->
+        <a href="https://t.me/FortuneXregister" class="verify-button" id="verify-payment-button">I have made the transfer</a>
+    </div> 
+
+    <!-- Copy Notification Element -->
+    <div id="copy-notification">Account Number Copied!</div>
+
+    <!-- SOCIAL PROOF NOTIFICATION ELEMENT -->
+    <div id="socialProofNotification"></div>
+
+    <!-- PAYMENT WARNING MODAL -->
+    
+
+
+    <!-- JavaScript for copy functionality, Modal, Countdown, and Social Proof -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const redirectUrl = "https://t.me/FortuneXregister";
+            
+            // --- Copy Functionality ---
+            const copyWrappers = document.querySelectorAll('.account-number-wrapper');
+            const notification = document.getElementById('copy-notification');
+            let notificationTimer;
+
+            copyWrappers.forEach(wrapper => {
+                wrapper.addEventListener('click', function() {
+                    const textToCopy = this.dataset.copyText;
+                    if (navigator.clipboard && textToCopy) {
+                        navigator.clipboard.writeText(textToCopy).then(() => {
+                            notification.classList.add('show');
+                            clearTimeout(notificationTimer);
+                            notificationTimer = setTimeout(() => {
+                                notification.classList.remove('show');
+                            }, 2000);
+                        }).catch(err => {
+                            console.error('Failed to copy text: ', err);
+                        });
+                    }
+                });
+            });
+            
+            // --- Modal Functionality (Opay Warning) ---
+            const modal = document.getElementById('warningModal');
+            const closeBtnX = document.getElementById('closeModalX'); 
+            const dismissBtn = document.getElementById('dismissModalBtn'); 
+
+            const closeModalHandler = function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Re-enable scroll
+            }
+
+            // Show modal on load
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Disable scroll
+
+            if (closeBtnX) { 
+                closeBtnX.addEventListener('click', closeModalHandler);
+            }
+            if (modal) { 
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) { // Clicked outside content
+                        closeModalHandler();
+                    }
+                });
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape" && modal && modal.classList.contains('active')) {
+                    closeModalHandler();
+                }
+            });
+            if (dismissBtn) { 
+                dismissBtn.addEventListener('click', closeModalHandler);
+            }
+            
+            // --- Countdown Timer Logic ---
+            const countdownDisplay = document.getElementById('countdown-timer');
+            const timerPrompt = document.getElementById('timer-prompt');
+            const accountDetailsGroup = document.getElementById('payment-account-details-group');
+            const instructionText = document.getElementById('instruction-text');
+            const verifyButton = document.getElementById('verify-payment-button');
+
+            const countdownDuration = 10 * 60; // 10 minutes in seconds
+            let timeRemaining = countdownDuration;
+            let countdownInterval;
+
+            function formatTime(seconds) {
+                const minutes = Math.floor(seconds / 60);
+                const remainingSeconds = seconds % 60;
+                return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+            }
+
+            function updateCountdown() {
+                if (timeRemaining <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownDisplay.textContent = '00:00';
+                    timerPrompt.innerHTML = '<span class="timer-expired-text">Payment window expired!</span><br><span class="timer-expired-subtext">Please refresh the page to try again.</span>';
+                    
+                    // Hide account details and instruction text with transitions
+                    if (accountDetailsGroup) {
+                        accountDetailsGroup.classList.add('hidden');
+                        setTimeout(() => {
+                           accountDetailsGroup.style.display = 'none'; 
+                        }, 500); 
+                    }
+                    if (instructionText) {
+                        instructionText.classList.add('hidden');
+                        setTimeout(() => {
+                           instructionText.style.display = 'none';
+                        }, 500); 
+                    }
+                    if (verifyButton) {
+                        verifyButton.classList.add('disabled');
+                        verifyButton.textContent = 'Payment Expired';
+                        verifyButton.href = '#'; 
+                        verifyButton.removeEventListener('click', verifyButtonClickHandler); 
+                        verifyButton.addEventListener('click', (e) => e.preventDefault()); 
+                    }
+                    
+                    return;
+                }
+
+                countdownDisplay.textContent = formatTime(timeRemaining);
+                timeRemaining--;
+            }
+
+            // Start the countdown when the page loads
+            updateCountdown(); 
+            countdownInterval = setInterval(updateCountdown, 1000);
+
+            // // Add a click handler for the verify button (if custom JS logic is needed before redirect)
+            // function verifyButtonClickHandler(e) {
+            // }
+            // if (verifyButton) {
+            //     verifyButton.addEventListener('click', verifyButtonClickHandler);
+            // }
+
+
+            // --- Social Proof Logic ---
+            const socialProofEl = document.getElementById('socialProofNotification');
+            
+            function generateSocialProofData(count = 50) {
+                const amountOptions = ["₦14,500", "₦14,500"]; 
+                const planNames = ["FortuneX PLUS", "FortuneX PLUS"]; 
+                
+                const regionalData = {
+                    igbo: {
+                        names: ["Chukwudi", "Blessing", "Nneka", "Ify", "Fidelis", "Precious", "Emeka", "Uche", "Chiamaka", "Obi", "Chinedu", "Samuel"],
+                        cities: ["Enugu", "Onitsha", "Owerri", "Awka", "Aba", "Port Harcourt"]
+                    },
+                    yoruba: {
+                        names: ["Tunde", "Ade", "Gbenga", "Femi", "Kemi", "Segun", "Wale", "Bisi", "Olu", "Ayoola", "Michael", "Samuel", "Bright", "Samson", "Sodiq", "Quadri", "Jumoke", "Blessing"],
+                        cities: ["Lagos", "Ibadan", "Abeokuta", "Akure", "Ogun", "Osogbo"]
+                    },
+                    north: {
+                        names: ["Musa", "Aisha", "Ibrahim", "Hassan", "Fatima", "Usman", "Abdulwalli", "Hajara", "Jibril", "Yahya"],
+                        cities: ["Abuja", "Kano", "Kaduna", "Maiduguri", "Jos", "Zaria"]
+                    },
+                    ghana: { 
+                        names: ["Kwame", "Ama", "Kofi", "Akua", "Yaw", "Adwoa", "Kojo", "Yaa", "Bright", "Blessing", "Samuel"],
+                        cities: ["Accra", "Kumasi", "Tamale", "Takoradi", "Cape Coast", "Tema"]
+                    },
+                    cameroon: { 
+                        names: ["André", "Martine", "Pierre", "Sophie", "Jean", "Marie", "Franck", "Esther"],
+                        cities: ["Douala", "Yaoundé", "Garoua", "Bamenda", "Maroua"]
+                    }
+                };
+
+                const allRegions = Object.keys(regionalData);
+                let messages = [];
+                
+                for (let i = 0; i < count; i++) {
+                    const regionKey = allRegions[Math.floor(Math.random() * allRegions.length)];
+                    const region = regionalData[regionKey];
+                    
+                    const randomName = region.names[Math.floor(Math.random() * region.names.length)];
+                    const randomCity = region.cities[Math.floor(Math.random() * region.cities.length)];
+                    const randomTime = ["1 min ago", "2 mins ago", "3 mins ago", "5 mins ago", "8 mins ago", "10 mins ago", "15 mins ago", "just now"][Math.floor(Math.random() * 8)];
+                    
+                    const randomPlanIndex = Math.floor(Math.random() * planNames.length);
+                    const randomPlan = planNames[randomPlanIndex];
+                    const randomAmount = amountOptions[randomPlanIndex]; 
+
+                    const data = {
+                        user: randomName,
+                        city: randomCity,
+                        plan: randomPlan,
+                        amount: randomAmount, 
+                        time: randomTime
+                    };
+                    messages.push(data);
+                }
+                return messages;
+            }
+
+            let socialProofMessages = generateSocialProofData(50); // Initial set of messages
+
+            let activeSocialProofTimeout;
+
+            function showNextSocialProofNotification() {
+                if (!socialProofEl) return; 
+
+                if (socialProofMessages.length === 0) {
+                    socialProofMessages = generateSocialProofData(50);
+                }
+
+                const randomIndex = Math.floor(Math.random() * socialProofMessages.length);
+                const data = socialProofMessages.splice(randomIndex, 1)[0]; 
+                
+                const html = `<span class="social-name">${data.user}</span> from ${data.city} just subscribed to <span class="social-plan">${data.plan}</span> - <span class="social-amount">${data.amount}</span> <span class="social-time">• ${data.time}</span>`;
+                
+                socialProofEl.innerHTML = html;
+                
+                socialProofEl.classList.remove('show');
+                socialProofEl.classList.add('hide');
+                
+                clearTimeout(activeSocialProofTimeout); 
+
+                setTimeout(() => {
+                    socialProofEl.classList.remove('hide');
+                    socialProofEl.classList.add('show');
+                }, 50); 
+
+                const nextInterval = 5000 + Math.random() * 5000; 
+                activeSocialProofTimeout = setTimeout(showNextSocialProofNotification, nextInterval);
+            }
+            
+            showNextSocialProofNotification();
+        });
+    </script>
+    </section>
+
+    
+
+    <section id="fortuneX" class="page-section">
+        <style>
+        :root {
+            --bg-dark-purple: #731314;
+            --card-purple: #731314;   
+            --text-light: #aba6a6;    
+            --text-secondary: #c0b8d8;
+            --gradient-start: #ffae00; 
+            --gradient-end: #ff4500;  
+            --primary-red: #ff0000;
+            --accent-orange: #ffa500;
+            --button-gradient-start: #ff4500; 
+            --button-gradient-end: #cc0000;
+            --border-dark: #4a3a6a;
+        }
+
+        /* --- General Reset & Body --- */
+        *, *::before, *::after { 
+            box-sizing: border-box;
+             margin: 0;
+              padding: 0;
+               border: 0;
+             }
+             
+        body {
+            line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark-purple); 
+            color: var(--text-light); 
+        }
+
+        a {
+             text-decoration: none; 
+             color: inherit; 
+        }
+
+        /* --- Layout & Container --- */
+        .container {
+            max-width: 1000px; 
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* --- Typography & Hero --- */
+        h2 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .hero h3 {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            width: auto;
+            max-width: 350px;
+        }
+        .btn-primary {
+            color: white;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            box-shadow: 0 4px 15px rgba(255, 100, 100, 0.3);
+        }
+        .btn-secondary { 
+            color: white;
+            background: linear-gradient(90deg, var(--accent-orange), var(--primary-red));
+        }
+
+        /* --- Section Styling --- */
+        section { padding: 40px 0; text-align: center; }
+        .flyer-image {
+            width: 100%; max-width: 100%; height: auto; border-radius: 15px; margin: 20px 0;
+        }
+        .plans { background-color: var(--bg-dark-purple); }
+        .plan-card {
+            background-color: var(--card-purple);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            text-align: left;
+            max-width: 350px;
+            border: 1px solid var(--border-dark);
+        }
+        .plan-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            border-bottom: 1px dashed #4a3a6a;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .plan-card ul { margin: 20px 0; }
+        .plan-card li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .plan-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #a178ff; /* Original checkmark color */
+            font-weight: bold;
+        }
+        .final-cta { padding: 40px 0; }
+        .final-cta h2 { color: var(--text-light); }
+        .final-cta p { color: var(--text-secondary); }
+        footer { text-align: center; padding: 30px 20px; color: #888; font-size: 0.9rem; }
+        
+        /*  POPUP/MODAL STYLES  */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); 
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background-color: var(--card-purple); 
+            color: var(--text-light);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 90%;
+            width: 450px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: fadeInScale 0.3s ease-out;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close-btn {
+            position: absolute; top: 15px; right: 18px; font-size: 28px; font-weight: 700; cursor: pointer; color: var(--text-secondary); transition: color 0.2s;
+        }
+        .modal-close-btn:hover { color: var(--accent-orange); }
+        .modal-content p { margin-bottom: 1rem; line-height: 1.6; }
+        .modal-content strong { color: var(--accent-orange); font-weight: 700; }
+        .modal-content .disclaimer-text { font-size: 0.95rem; color: var(--text-secondary); }
+        .modal-content .verify-button { 
+            margin-top: 20px;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 0.5rem;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+        }
+        
+        /* --- Social Proof Notification Styles --- */
+        #socialProofNotification {
+            position: fixed;
+            top: 100px; 
+            left: 20px;
+            background-color: var(--card-purple);
+            border-radius: 8px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 1500;
+            border-left: 4px solid var(--accent-orange); 
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        #socialProofNotification.show {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            visibility: visible;
+        }
+        #socialProofNotification.hide {
+            opacity: 0;
+            transform: translateX(-100%) scale(0.9);
+        }
+        .social-name { 
+            font-weight: 700;
+            color: var(--accent-orange);
+        } 
+        .social-plan {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .social-time {
+            font-size: 0.8em;
+            color: #888;
+            display: block;
+            margin-top: 3px;
+        }
+        
+        /* --- Copy Notification Styles --- */
+        #copy-notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #3a2d5c; 
+            color: var(--text-light); 
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem; 
+            font-size: 0.9rem; 
+            font-weight: 500;
+            opacity: 0; 
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease; 
+            z-index: 1000; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        #copy-notification.show { 
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h3>Automated Time Earnings</h3>
+            <p style="font-size:15px">We offer daily earnings to everyone within and outside Nigeria. Earn ₦6,000 as a Nigerian and $6 as foreigners for every 30 minutes you spend on our website.</p>
+            
+            <!-- Flyer 1: Job Offer Card -->
+            <img src="images/auto.jpg" alt="FortuneX Job Offer" class="flyer-image">
+
+         <center>
+            <button onclick="showPage('onboard')" class="btn btn-primary">Join Us Now</button>
+        </center>
+        </header>
+
+        <!-- Plans Section -->
+        <section class="plans">
+            <h2>Choose Your Preferred Plan</h2>
+
+            <!-- Titan Plan Card -->
+            <div class="plan-card titan">
+                <h3>FortuneX Plus : ₦14,500</h3>
+                <ul>
+                    <li>Fortune Connect: ₦12,500</li>
+                    <li>ROI (Return of ADS): 10%</li>
+                    <li>Indirect Connect 1: ₦400</li>
+                    <li>Indirect Connect 2: ₦100</li>
+                    <li>Fortune Box: ₦500</li>
+                    <li>Instant Fortune Claim: ₦12,000</li>
+                    <li>Casino Games: $100</li>
+                   <li> Korean movies: #5000 per episode</li>
+                    <li>Korean movies review #3000</li>
+                  <li>Listen to songs: #3000 per episode</li>
+                 <li>#3000 for every 15mins on the site</li>
+                 <li>Xmas loan: 300,000</li>
+                </ul>
+                <button onclick="showPage('onboard')" class="btn btn-secondary">Register FortuneX Plus</button>
+            </div>
+
+            <!-- Icon Plan Card -->
+            <div class="plan-card icon">
+                <h3>FortuneX Starter : ₦7,500</h3>
+                <ul>
+                    <li>Fortune Connect: ₦6,000</li>
+                    <li>ROI (Return of ADS): 10%</li>
+                    <li>Indirect Connect 1: ₦200</li>
+                    <li>Indirect Connect 2: ₦100</li>
+                    <li>Fortune Box: ₦500</li>
+                    <li>Instant Fortune Claim: ₦6,000</li>
+                    <li>Casino Games: $50</li>
+                </ul>
+                <button onclick="showPage('onboard')" class="btn btn-secondary">Register FortuneX Starter</button>
+            </div>
+        </section>
+
+        <!-- Flyers Section -->
+        <section class="flyers">
+            <h2 class="section-title">FortuneX - Automated Time Earning</h2>
+             <!-- Flyer 2: Chair Offer -->
+            <img src="images/cac.jpg" alt="Say Yes to FortuneX Job Offer" class="flyer-image">
+            
+            <!-- Flyer 3: Chat with Foreigners -->
+            <img src="images/build.jpg" alt="Chat with Foreigners and connect with Top Tier people" class="flyer-image">
+            
+            <!-- Flyer 4: Upload Picture -->
+            <img src="images/earn.jpg" alt="Get paid N3,000 for uploading just 1 picture" class="flyer-image">
+           
+            <!-- Flyer 5: AI Automation -->
+            <img src="images/market.jpg" alt="AI Automation - Work Less, Earn More" class="flyer-image">
+        </section>
+        
+        <!-- Final CTA Section -->
+        <section class="final-cta">
+            <h2>Register and Get Instant Access</h2>
+            <p>Limited Access - Register Now</p>
+            <button onclick="showPage('onboard')" class="btn btn-primary">Register Now</button>
+        </section>
+
+    </div>
+
+    <!-- WARNING MODAL -->
+<!-- <div class="modal-overlay" id="warningModal">
+    <div class="modal-content">
+        <span class="modal-close-btn" id="closeModalX">&times;</span>
+
+        <h3 style="color:#fff; margin-bottom:15px;">⚠️ Important Notice</h3>
+
+        <p>
+            Welcome to <strong>FortuneX Automated Time Earnings</strong>.  
+            Before you proceed, kindly note:
+        </p>
+
+        <p class="disclaimer-text">
+            • This platform rewards users for spending time on the website.<br>
+            • All payments, claims, and actions must follow FortuneX rules.<br>
+            • Ensure your details are correct before registering.
+        </p>
+
+        <button class="verify-button" id="dismissModalBtn">I Understand</button>
+    </div>
+</div> -->
+    <footer>
+        <p>2025 FortuneX®. All Rights Reserved</p>
+    </footer>
+
+    <!-- Notification Elements -->
+    <div id="copy-notification">Account Number Copied!</div>
+    <div id="socialProofNotification"></div>
+
+</body>
+</html>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Social Proof Logic (Runs on Load) ---
+        const socialProofEl = document.getElementById('socialProofNotification');
+        const socialProofMessages = [
+            { user: "Frank", city: "Abuja", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "2 mins ago" },
+            { user: "Henry", city: "Lagos", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "5 mins ago" },
+            { user: "Daniel", city: "Portharcourt", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "1 min ago" },
+            { user: "Samuel", city: "Ibadan", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "8 mins ago" },
+            { user: "Stanley", city: "Abuja", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "3 mins ago" },
+            { user: "Miracle", city: "Awka", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "7 mins ago" },
+            { user: "Pascal", city: "Lagos", plan: "FORTUNEX PLUS", amount: "₦14,500", time: "10 mins ago" }
+        ];
+
+        let activeTimeout;
+
+        function showNextNotification() {
+            if (socialProofEl.classList.contains('show')) {
+                socialProofEl.classList.remove('show');
+                socialProofEl.classList.add('hide');
+                clearTimeout(activeTimeout);
+                setTimeout(() => {
+                    displayNewNotification();
+                }, 500); 
+                return;
+            }
+            displayNewNotification();
+        }
+
+        function displayNewNotification() {
+            const randomIndex = Math.floor(Math.random() * socialProofMessages.length);
+            const data = socialProofMessages[randomIndex];
+            
+            // Using the original dark theme formatting structure for text elements here
+            const html = `<span class="social-name">${data.user}</span> from ${data.city} just subscribed to <br> <span class="social-plan">${data.plan}</span> - ${data.amount} <span class="social-time">• ${data.time}</span>`;
+            
+            socialProofEl.innerHTML = html;
+            
+            setTimeout(() => {
+                socialProofEl.classList.remove('hide');
+                socialProofEl.classList.add('show');
+            }, 50); 
+
+            const nextInterval = 5000 + Math.random() * 5000; 
+            activeTimeout = setTimeout(showNextNotification, nextInterval);
+        }
+        
+        showNextNotification();
+
+
+        // --- Copy Functionality (Note: No account details are present, so this won't trigger, but kept for structure) ---
+        const copyWrappers = document.querySelectorAll('.account-number-wrapper');
+        const copyNotification = document.getElementById('copy-notification');
+        let copyTimer;
+
+        copyWrappers.forEach(wrapper => {
+            wrapper.addEventListener('click', function() {
+                const textToCopy = this.dataset.copyText;
+                if (navigator.clipboard && textToCopy) {
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        copyNotification.classList.add('show');
+                        clearTimeout(copyTimer);
+                        copyTimer = setTimeout(() => {
+                            copyNotification.classList.remove('show');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                }
+            });
+        });
+        
+        // --- Modal Functionality ---
+        const modal = document.getElementById('warningModal');
+        const openBtn = document.getElementById('openModalButton');
+        const closeBtnX = document.getElementById('closeModalX'); 
+        const dismissBtn = document.getElementById('dismissModalBtn'); 
+
+        // Function to close modal and reset body scroll
+        const closeModalHandler = function() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        //  Show modal immediately on load
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; 
+
+        //  Close modal when the 'X' is clicked 
+        closeBtnX.addEventListener('click', closeModalHandler);
+
+        //  Close modal if user clicks outside the content area (Dismisses warning)
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModalHandler();
+            }
+        });
+
+        //  Close modal via ESC key 
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape" && modal.classList.contains('active')) {
+                closeModalHandler();
+            }
+        });
+        
+        //  Handle Confirmation: Button inside the modal (Dismisses warning, DOES NOT REDIRECT)
+        dismissBtn.addEventListener('click', closeModalHandler);
+        
+        //  Re-open modal if user clicks the main registration button.
+        const registerButtons = document.querySelectorAll('.btn[href="onboard.html"]');
+        registerButtons.forEach(btn => {
+             btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+            });
+        });
+    });
+</script>
+    </section>
+
+    <!-- ============================= -->
+    <!--   DASHBOARD.HTML CONTENT MERGED -->
+    <!-- ============================= -->
+
+    <section id="dashboard" class="page-section">
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Original Dashboard Variables */
+            --primary: #8b0000; 
+            --secondary: #ff2e2e;
+            --accent: #f2ea97; 
+            --light: #ffffff;
+            --dark: #1a1a1a;
+            --text: #ffffff;
+            --text-light: #f2f2f2;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --section-bg: rgba(139, 0, 0, 0.3);
+            --gradient-1: linear-gradient(135deg, #8b0000, #ff2e2e);
+            --gradient-2: linear-gradient(135deg, #ff2e2e, #f2ea97);
+            --sidebar-width: 260px;
+            --header-height: 70px;
+
+
+            --card-purple: var(--card-bg); 
+            --accent-orange: var(--accent); 
+            --text-secondary: var(--text-light); 
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Satoshi', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Layout Structure */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            padding-top: var(--header-height);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .sidebar-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .sidebar-logo span {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .sidebar-menu ul {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            color: var(--accent);
+            background: rgba(242, 234, 151, 0.1);
+            border-left-color: var(--accent);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-user {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-info-mini {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar-mini {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+        
+        .user-details-mini h4 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        
+        .user-details-mini p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 20px;
+            padding-top: calc(var(--header-height) + 20px);
+        }
+        
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header-title h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .notification-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            margin-right: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .notification-btn:hover {
+            background: rgba(242, 234, 151, 0.2);
+        }
+        
+        .notification-btn i {
+            font-size: 1.1rem;
+        }
+        
+        .notification-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        
+        /* Account Status Section */
+        .account-status-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .account-status-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+        
+        .account-status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .account-status-header h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .account-status-header h2 i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-inactive {
+            background: rgba(255, 46, 46, 0.2);
+            color: var(--secondary);
+        }
+        
+        .status-active {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+        
+        .account-status-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .account-status-info p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 70%;
+        }
+        
+        .account-status-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Account Activation Section */
+        .account-activation-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .account-activation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-2);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-header h2 i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .activation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .activation-details {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .activation-details h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .activation-details h3 i {
+            margin-right: 10px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-label {
+            color: var(--text-light);
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .payment-info {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .payment-info.hidden {
+            display: none;
+        }
+        
+        .payment-info h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .payment-info h3 i {
+            margin-right: 10px;
+        }
+        
+        .payment-account {
+            background: rgba(242, 234, 151, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(242, 234, 151, 0.3);
+        }
+        
+        .payment-account-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .payment-account-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .copy-icon {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px; 
+        }
+        
+        .copy-icon:hover {
+            background: rgba(242, 234, 151, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .copy-icon.copied {
+            background: rgba(46, 204, 113, 0.3);
+        }
+        
+        .payment-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .payment-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-btn.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .payment-btn.telegram {
+            background: #0088CC;
+            color: white;
+        }
+        
+        .payment-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Features Section */
+        .features-section {
+            margin-bottom: 30px;
+        }
+        
+        .features-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .features-header h2 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .features-header h2 i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .feature-card.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .feature-card.disabled::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-icon.primary {
+            background: var(--gradient-1);
+        }
+        
+        .feature-icon.secondary {
+            background: var(--gradient-2);
+            color: var(--primary);
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .feature-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+        
+        .feature-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        
+        /* Recent Activity Section */
+        .recent-activity-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .recent-activity-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-1);
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(242, 234, 151, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .activity-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .activity-time {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex; 
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            gap: 8px; 
+        }
+        
+        .btn-primary {
+            background: var(--gradient-1);
+            color: var(--light);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: var(--card-bg);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .modal-header h2 i {
+            margin-right: 12px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .timer-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .timer-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .timer {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .timer.warning {
+            color: var(--secondary);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: var(--light);
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .activation-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%); 
+            }
+            
+            .sidebar.active {
+                transform: translateX(0); 
+            }
+            
+            .main-content {
+                margin-left: 0; 
+            }
+            
+            .mobile-menu-toggle {
+                display: flex; 
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-actions {
+                flex-direction: column;
+            }
+            
+            .account-status-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .account-status-actions {
+                margin-top: 20px;
+                width: 100%;
+            }
+            
+            .account-status-actions .btn {
+                flex: 1;
+            }
+            
+            .modal {
+                width: 95%;
+            }
+        }
+        
+        /*  SOCIAL PROOF NOTIFICATION STYLES  */
+        #socialProofNotification {
+            position: fixed;
+            top: 100px; 
+            left: 20px;
+            background-color: var(--card-purple); /* Using mapped variable */
+            border-radius: 8px;
+            padding: 12px 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: 1500;
+            border-left: 4px solid var(--accent-orange); 
+            font-size: 0.9rem;
+            line-height: 1.4;
+            max-width: 250px; 
+            color: var(--text-light); 
+        }
+        #socialProofNotification.show { 
+            opacity: 1; transform: 
+            translateX(0) scale(1);
+            visibility: visible; 
+        }
+        #socialProofNotification.hide { 
+            opacity: 0;
+            transform: translateX(-100%) scale(0.9);
+        }
+        .social-name { 
+            font-weight: 700;
+            color: var(--accent-orange);
+        } 
+        .social-plan { 
+            font-weight: 600;
+            color: var(--text-secondary); 
+        } 
+        .social-time {
+            font-size: 0.8em;
+            color: #888;
+            display: block;
+            margin-top: 3px;
+        }
+        
+        /* --- Copy Notification Styles --- */
+        #copy-notification { 
+            position: fixed; bottom: 2rem; left: 50%; 
+            transform: translateX(-50%); 
+            background-color: rgba(0, 0, 0, 0.8); /* Changed to use rgba for transparency */
+            color: var(--light); 
+            padding: 0.75rem 1.5rem; 
+            border-radius: 2rem; 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            opacity: 0; 
+            visibility: hidden; 
+            transition: opacity 0.3s ease, visibility 0.3s ease; 
+            z-index: 2000; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); 
+        }
+        #copy-notification.show { 
+            opacity: 1; 
+            visibility: visible;
+        }
+
+        @media (max-width: 768px) {
+            #socialProofNotification {
+                top: 80px;
+                left: 10px;
+                max-width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="images/f2.png" style="display:none;" alt="Placeholder"> 
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <img src="images/f2.png" alt="FortuneX Logo"> 
+            </div>
+            
+            <div class="sidebar-menu">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Earnings</a></li>
+                    <li><a href="#"><i class="fas fa-graduation-cap"></i> Courses</a></li>
+                    <li><a href="#"><i class="fas fa-gem"></i> Digital Assets</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Network</a></li>
+                    <li><a href="#"><i class="fas fa-wallet"></i> Wallet</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-info-mini">
+                    <div class="user-avatar-mini">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details-mini">
+                        <h4 id="sidebarUserName">User Name</h4>
+                        <p id="sidebarUserEmail">user@example.com</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-title">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back to your FortuneX account</p>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Status Section -->
+            <section class="account-status-section">
+                <div class="account-status-header">
+                    <h2><i class="fas fa-user-circle"></i> Account Status</h2>
+                    <span class="status-badge status-inactive" id="statusBadge">Inactive</span>
+                </div>
+                
+                <div class="account-status-content">
+                    <div class="account-status-info">
+                        <p>Your account is currently <span id="statusText">inactive</span>. Activate your account to unlock all features and start your journey with FortuneX.</p>
+                    </div>
+
+                    <div class="account-status-actions">
+                        <button class="btn btn-primary" id="activateAccountBtn">Click here to activate your account <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Account Activation Section (Visible only if Inactive) -->
+            <section class="account-activation-section" id="activationSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-key"></i> Account Activation</h2>
+                </div>
+                
+                <div class="activation-content">
+                    <div class="activation-details">
+                        <h3><i class="fas fa-box"></i> Your Package Details</h3>
+                        <div class="detail-row">
+                            <span class="detail-label">Package Name:</span>
+                            <span class="detail-value" id="packageDetail">Inactive</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Package Price:</span>
+                            <span class="detail-value" id="priceDetail">Inactive</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Status:</span>
+                            <span class="detail-value" id="paymentStatusDetail">Pending</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Registration Date:</span>
+                            <span class="detail-value" id="regDateDetail">Today</span>
+                        </div>
+                    </div>
+                    <div class="account-status-actions">
+                        <button class="btn btn-primary" id="claimRewardBtn">Claim instant ₦12,000 reward here <i class="fas fa-gift"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="features-header">
+                    <h2><i class="fas fa-th-large"></i> Your Features</h2>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card disabled" id="featureEarnings">
+                        <div class="feature-icon primary">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Earnings</h3>
+                        <div class="feature-value">₦0.00</div>
+                        <p class="feature-description">Track your earnings and rewards</p>
+                    </div>
+                    
+                    <div class="feature-card disabled" id="featureCourses">
+                        <div class="feature-icon secondary">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="feature-title">Courses</h3>
+                        <div class="feature-value">0</div>
+                        <p class="feature-description">Access digital skill courses</p>
+                    </div>
+                    
+                    <div class="feature-card disabled" id="featureAssets">
+                        <div class="feature-icon primary">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="feature-title">Digital Assets</h3>
+                        <div class="feature-value">0</div>
+                        <p class="feature-description">Manage your digital portfolio</p>
+                    </div>
+                    
+                    <div class="feature-card disabled" id="featureNetwork">
+                        <div class="feature-icon secondary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Network</h3>
+                        <div class="feature-value">0</div>
+                        <p class="feature-description">Connect with global brands</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Activity Section -->
+            <section class="recent-activity-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                </div>
+                
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Account Registration</h4>
+                            <p>You successfully registered for FortuneX</p>
+                        </div>
+                        <div class="activity-time">Today</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Package Selection</h4>
+                            <p>You selected the PLUS Package</p>
+                        </div>
+                        <div class="activity-time">Today</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Account Activation Pending</h4>
+                            <p>Complete your payment to activate your account</p>
+                        </div>
+                        <div class="activity-time">Today</div>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!--  PAYMENT DETAILS MODAL -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Payment Information</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="timer-container">
+                    <div class="timer-label">Time remaining to complete payment:</div>
+                    <div class="timer" id="paymentTimer">10:00</div>
+                </div>
+                
+                <div class="payment-account">
+                    <div class="payment-account-row">
+                        <span class="detail-label">Bank Name:</span>
+                        <span class="detail-value" id="modalBankName">Loading...</span>
+                    </div>
+                    <div class="payment-account-row">
+                        <span class="detail-label">Account Name:</span>
+                        <span class="detail-value" id="modalAccName">Loading...</span>
+                    </div>
+                    <div class="payment-account-row">
+                        <span class="detail-label">Account Number:</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="detail-value" id="modalAccNumber">Loading...</span>
+                            <div class="copy-icon" id="modalCopyAccNumber" title="Copy Account Number">
+                                <i class="fas fa-copy"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-actions"> 
+                    <a href="#" class="payment-btn whatsapp" id="modalWhatsappBtn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Send Proof via WhatsApp
+                    </a>
+                    <a href="#" class="payment-btn telegram" id="modalTelegramBtn" target="_blank">
+                        <i class="fab fa-telegram-plane"></i> Send Proof via Telegram
+                    </a>
+                </div>
+                 <p style="font-size: 0.85rem; color: var(--text-light); opacity: 0.7; margin-top: 20px; text-align: center;">
+                    Please make your payment to the account above and send proof of payment to us via WhatsApp or Telegram within the given time.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!--  NEW ACTIVATION PROMPT MODAL -->
+    <div class="modal-overlay" id="activationPromptModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Complete Account Activation</h2>
+                <button class="modal-close" id="promptModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 25px;">You're almost there! Complete your account activation by making the payment for your selected plan.</p>
+
+                <button onclick="showPage('payment')" class="btn btn-primary" style="padding: 15px 30px;">Proceed to Payment Details <i class="fas fa-credit-card"></i></a> 
+            </div>
+        </div>
+    </div>
+    
+    <!-- Copy Notification -->
+    <div id="copy-notification">Account Number Copied!</div>
+    
+    <!-- Social Proof Notification -->
+    <div id="socialProofNotification"></div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // --- SOCIAL PROOF LOGIC ---
+    const socialProofEl = document.getElementById('socialProofNotification');
+    
+    // Data for Social Proof Notifications
+    function generateSocialProofData(count = 50) {
+        const starterAmount = "₦14,500";
+        const plusAmount = "₦14,500";
+        const starterPlan = "FORTUNEX PLUS";
+        const plusPlan = "FORTUNEX PLUS"; 
+        
+        const regionalData = {
+            igbo: {
+                names: ["Chukwudi", "Blessing", "Nneka", "Ify", "Fidelis", "Precious", "Emeka", "Uche", "Chiamaka", "Obi", "Chinedu", "Samuel"],
+                cities: ["Enugu", "Onitsha", "Owerri", "Awka", "Aba", "Port Harcourt"]
+            },
+            yoruba: {
+                names: ["Tunde", "Ade", "Gbenga", "Femi", "Kemi", "Segun", "Wale", "Bisi", "Olu", "Ayoola", "Michael", "Samuel", "Bright", "Samson", "Sodiq", "Quadri", "Jumoke", "Blessing"],
+                cities: ["Lagos", "Ibadan", "Abeokuta", "Akure", "Ogun", "Osogbo"]
+            },
+            north: {
+                names: ["Musa", "Aisha", "Ibrahim", "Hassan", "Fatima", "Usman", "Abdullahi", "Hajara", "Jibril", "Yahya"],
+                cities: ["Abuja", "Kano", "Kaduna", "Maiduguri", "Jos", "Zaria"]
+            }
+        };
+
+        const allRegions = Object.keys(regionalData);
+        const sampleMinutesAgo = [
+            "1 min ago", "2 mins ago", "3 mins ago", "5 mins ago", "8 mins ago", "10 mins ago", "15 mins ago", "just now"
+        ];
+
+        let messages = [];
+        
+        for (let i = 0; i < count; i++) {
+            const regionKey = allRegions[Math.floor(Math.random() * allRegions.length)];
+            const region = regionalData[regionKey];
+            
+            const randomName = region.names[Math.floor(Math.random() * region.names.length)];
+            const randomCity = region.cities[Math.floor(Math.random() * region.cities.length)];
+            const randomTime = sampleMinutesAgo[Math.floor(Math.random() * sampleMinutesAgo.length)];
+            
+            const isStarter = Math.random() < 0.5;
+            
+            const data = {
+                user: randomName,
+                city: randomCity,
+                plan: isStarter ? starterPlan : plusPlan,
+                amount: isStarter ? starterAmount : plusAmount,
+                time: randomTime
+            };
+            messages.push(data);
+        }
+        return messages;
+    }
+
+    let socialProofMessages = generateSocialProofData(50);
+    let activeTimeout;
+
+    function showNextNotification() {
+        if (!socialProofEl) return; // Exit if element doesn't exist
+
+        if (socialProofMessages.length === 0) {
+            socialProofMessages = generateSocialProofData(50); 
+        }
+
+        const randomIndex = Math.floor(Math.random() * socialProofMessages.length);
+        const data = socialProofMessages.splice(randomIndex, 1)[0]; 
+        const html = `<span class="social-name">${data.user}</span> from ${data.city} just subscribed to <br> <span class="social-plan">${data.plan}</span> - ${data.amount} <span class="social-time">• ${data.time}</span>`;
+        
+        socialProofEl.innerHTML = html;
+        
+        // Hide previous, then show new
+        socialProofEl.classList.remove('show');
+        socialProofEl.classList.add('hide');
+        
+        clearTimeout(activeTimeout); 
+
+        setTimeout(() => {
+            socialProofEl.classList.remove('hide');
+            socialProofEl.classList.add('show');
+        }, 50); 
+
+        // Keep the notification alive for a random duration between 5 and 10 seconds
+        const nextInterval = 5000 + Math.random() * 5000; 
+        activeTimeout = setTimeout(showNextNotification, nextInterval);
+    }
+    
+    // Start the notification loop if the element exists
+    if (socialProofEl) {
+        showNextNotification();
+    }
+
+
+    /* ==================== MOCK DATA & STATUS MANAGEMENT ==================== */
+    const USER_DATA = {
+        fullName: "fx",
+        email: "fx@gmail.com",
+        package: "Basic Pack", // Default package for display
+        price: "₦7,500",      // Default price for display
+        phone: "08012345678",
+        regDate: new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })
+    };
+
+    const DEFAULT_PACKAGE_DISPLAY = {
+        package: "Inactive",
+        price: "Inactive"
+    }
+
+    // Initialize user data and account status
+    let userData = JSON.parse(localStorage.getItem('fortuneXUser')) || USER_DATA;
+    let isAccountActive = localStorage.getItem('accountActive') === 'true';
+
+    function updateDashboardUI() {
+        const packageDataDisplay = isAccountActive ? userData : DEFAULT_PACKAGE_DISPLAY;
+        
+        // Sidebar User Info
+        if (document.getElementById('sidebarUserName')) document.getElementById('sidebarUserName').textContent = userData.fullName;
+        if (document.getElementById('sidebarUserEmail')) document.getElementById('sidebarUserEmail').textContent = userData.email;
+        
+        // Account Status Section
+        const statusBadge = document.getElementById('statusBadge');
+        const statusText = document.getElementById('statusText');
+        const activateAccountBtn = document.getElementById('activateAccountBtn');
+        const activationSection = document.getElementById('activationSection');
+        const paymentStatusDetail = document.getElementById('paymentStatusDetail');
+        
+        if (isAccountActive) {
+            if (statusBadge) {
+                statusBadge.textContent = 'Active';
+                statusBadge.classList.replace('status-inactive', 'status-active');
+            }
+            if (statusText) statusText.textContent = 'active';
+            if (activateAccountBtn) activateAccountBtn.style.display = 'none'; // Hide activation button
+            if (activationSection) activationSection.style.display = 'none'; // Hide activation section
+            if (paymentStatusDetail) paymentStatusDetail.textContent = 'Completed';
+        } else {
+            if (statusBadge) {
+                statusBadge.textContent = 'Inactive';
+                statusBadge.classList.replace('status-active', 'status-inactive');
+            }
+            if (statusText) statusText.textContent = 'inactive';
+            if (activateAccountBtn) activateAccountBtn.style.display = 'flex'; // Show activation button
+            if (activationSection) activationSection.style.display = 'block'; // Show activation section
+            if (paymentStatusDetail) paymentStatusDetail.textContent = 'Pending';
+        }
+
+        // Account Activation Details Panel
+        if (document.getElementById('packageDetail')) document.getElementById('packageDetail').textContent = packageDataDisplay.package;
+        if (document.getElementById('priceDetail')) document.getElementById('priceDetail').textContent = packageDataDisplay.price;
+        if (document.getElementById('regDateDetail')) document.getElementById('regDateDetail').textContent = userData.regDate;
+        
+        // Feature Cards (Disabled if inactive)
+        const featureCards = [
+            { id: 'featureEarnings', value: isAccountActive ? '₦5,000.00' : '₦0.00' },
+            { id: 'featureCourses', value: isAccountActive ? '3/10' : '0' },
+            { id: 'featureAssets', value: isAccountActive ? '1' : '0' },
+            { id: 'featureNetwork', value: isAccountActive ? '12' : '0' },
+        ];
+
+        featureCards.forEach(item => {
+            const card = document.getElementById(item.id);
+            const valueEl = card ? card.querySelector('.feature-value') : null;
+            if (card && valueEl) {
+                if (isAccountActive) {
+                    card.classList.remove('disabled');
+                    valueEl.textContent = item.value;
+                } else {
+                    card.classList.add('disabled');
+                    valueEl.textContent = item.value; 
+                }
+            }
+        });
+    }
+
+    updateDashboardUI(); // Initialize UI based on local storage status
+
+
+    /* ==================== PAYMENT CONFIG & MODAL SETUP ==================== */
+    const PAYMENT_CONFIG = {
+        bankName: "UBA",
+        accountName: "NWAFOR FRANK",
+        accountNumber: "23g7933151",
+        whatsappNumber: "2348057138184", 
+        telegramUsername: "fortuneX"
+    };
+
+    // Store selected plan details for the modals
+    let currentSelectedPlan = {
+        name: userData.package || "Basic Pack",
+        price: userData.price || "₦7,500"
+    };
+
+    // Modal Elements
+    const activationPromptModal = document.getElementById('activationPromptModal');
+    const promptModalClose = document.getElementById('promptModalClose');
+    const promptModalPlan = document.getElementById('promptModalPlan');
+    const promptModalPrice = document.getElementById('promptModalPrice');
+    const proceedToPaymentBtn = document.getElementById('proceedToPaymentBtn');
+
+    const paymentModal = document.getElementById('paymentModal');
+    const modalClose = document.getElementById('modalClose');
+    const paymentTimer = document.getElementById('paymentTimer');
+    const modalBankName = document.getElementById('modalBankName');
+    const modalAccName = document.getElementById('modalAccName');
+    const modalAccNumber = document.getElementById('modalAccNumber');
+    const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
+    const modalTelegramBtn = document.getElementById('modalTelegramBtn');
+
+
+    // Fill payment details into the payment modal
+    if (modalBankName) modalBankName.textContent = PAYMENT_CONFIG.bankName;
+    if (modalAccName) modalAccName.textContent = PAYMENT_CONFIG.accountName;
+    if (modalAccNumber) modalAccNumber.textContent = PAYMENT_CONFIG.accountNumber;
+
+    // --- Dynamic Modal Button Logic ---
+    const activateAccountBtn = document.getElementById('activateAccountBtn'); // Top "Click here to activate"
+    const claimRewardBtn = document.getElementById('claimRewardBtn');     // Bottom "Claim instant reward"
+
+    //  both buttons to open the activation prompt modal
+    if (activateAccountBtn) {
+        activateAccountBtn.addEventListener('click', () => {
+            if (!isAccountActive) { 
+                currentSelectedPlan = { name: userData.package, price: userData.price }; // Use user's current package
+                if (promptModalPlan) promptModalPlan.textContent = currentSelectedPlan.name;
+                if (promptModalPrice) promptModalPrice.textContent = currentSelectedPlan.price;
+                
+                activationPromptModal.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+            }
+        });
+    }
+
+    if (claimRewardBtn) {
+        claimRewardBtn.addEventListener('click', () => {
+            if (!isAccountActive) { 
+                currentSelectedPlan = { name: userData.package, price: userData.price }; // Use user's current package
+                if (promptModalPlan) promptModalPlan.textContent = currentSelectedPlan.name;
+                if (promptModalPrice) promptModalPrice.textContent = currentSelectedPlan.price;
+
+                activationPromptModal.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+            }
+        });
+    }
+
+    // --- Close Activation  Modal ---
+    if (promptModalClose) {
+        promptModalClose.addEventListener('click', () => {
+            activationPromptModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore body scroll
+        });
+    }
+    if (activationPromptModal) {
+        activationPromptModal.addEventListener('click', (e) => {
+            if (e.target === activationPromptModal) {
+                activationPromptModal.classList.remove('active');
+                document.body.style.overflow = 'auto'; 
+            }
+        });
+    }
+
+    // --- Proceed to Payment from Prompt Modal ---
+    if (proceedToPaymentBtn) {
+        proceedToPaymentBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            activationPromptModal.classList.remove('active');
+            paymentModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+            startTimer();
+            if (modalWhatsappBtn) modalWhatsappBtn.href = `https://wa.me/${PAYMENT_CONFIG.whatsappNumber}?text=Hello, I need assistance with my FortuneX activation. My plan is ${currentSelectedPlan.name}, amount: ${currentSelectedPlan.price}.`;
+            if (modalTelegramBtn) modalTelegramBtn.href = `https://t.me/${PAYMENT_CONFIG.telegramUsername}?text=Hello, I need assistance with my FortuneX activation. My plan is ${currentSelectedPlan.name}, amount: ${currentSelectedPlan.price}.`;
+        });
+    }
+
+    /* ==================== PAYMENT MODAL TIMER ==================== */
+    let timerInterval;
+    let timeRemaining = 600; // 10 minutes
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeRemaining = 600;
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+
+            if (paymentTimer) {
+                if (timeRemaining <= 120) paymentTimer.classList.add('warning');
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    paymentTimer.textContent = "Time's up!";
+                    paymentTimer.classList.add('warning');
+                    // Automatically close modal after showing timeout message
+                    setTimeout(() => {
+                        paymentModal.classList.remove('active');
+                        document.body.style.overflow = 'auto'; // Restore body scroll
+                    }, 3000);
+                }
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        if (paymentTimer) {
+            const m = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+            const s = (timeRemaining % 60).toString().padStart(2, '0');
+            paymentTimer.textContent = `${m}:${s}`;
+        }
+    }
+
+    // --- Close Payment Modal ---
+    if (modalClose) {
+        modalClose.addEventListener('click', () => {
+            paymentModal.classList.remove('active');
+            clearInterval(timerInterval);
+            document.body.style.overflow = 'auto'; // Restore body scroll
+        });
+    }
+    if (paymentModal) {
+        paymentModal.addEventListener('click', (e) => {
+            if (e.target === paymentModal) {
+                paymentModal.classList.remove('active');
+                clearInterval(timerInterval);
+                document.body.style.overflow = 'auto'; // Restore body scroll
+            }
+        });
+    }
+
+    /* ==================== COPY ACCOUNT NUMBER ==================== */
+    function setupCopyToClipboard(buttonId, valueElementId) {
+        const btn = document.getElementById(buttonId);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const text = document.getElementById(valueElementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                const icon = btn.querySelector('i');
+                icon.classList.replace('fa-copy', 'fa-check');
+                const copyNotification = document.getElementById('copy-notification');
+                if(copyNotification) {
+                    copyNotification.classList.add('show');
+                }
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    icon.classList.replace('fa-check', 'fa-copy');
+                    if(copyNotification) {
+                        copyNotification.classList.remove('show');
+                    }
+                }, 2000);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+                // Optionally show an error notification
+            });
+        });
+    }
+    setupCopyToClipboard('modalCopyAccNumber', 'modalAccNumber');
+
+    /* ==================== SIDEBAR TOGGLE ==================== */
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (mobileMenuToggle && sidebar) {
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close sidebar on link click (for mobile)
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('active');
+                    const icon = mobileMenuToggle.querySelector('i');
+                    if (icon) { // Check if icon exists
+                        icon.classList.add('fa-bars');
+                        icon.classList.remove('fa-times');
+                    }
+                }
+            });
+        });
+    }
+    
+    // Initial check for mobile to ensure sidebar is hidden by default if media query applies
+    function checkSidebarState() {
+        if (window.innerWidth <= 768) {
+            if (sidebar) sidebar.classList.remove('active');
+            if (mobileMenuToggle) {
+                const icon = mobileMenuToggle.querySelector('i');
+                if (icon) icon.classList.replace('fa-times', 'fa-bars');
+            }
+        }
+    }
+    window.addEventListener('resize', checkSidebarState);
+    checkSidebarState(); // Run on load
+});
+</script>
+    </section>
+
+        <!-- ============================= -->
+    <!--         INTERNAL NAVIGATION-->
+    <nav class="bottom-nav">
+      <button onclick="showPage('fortuneX')">Home</button>
+    </nav>
+
+    <!-- ============================= -->
+  <!--        JAVASCRIPT-->
+
+  <script>
+function showPage(pageId) {
+  const pages = document.querySelectorAll('.page-section');
+  pages.forEach(page => {
+    if (page.id === pageId) {
+      page.style.display = "block";
+    } else {
+      page.style.display = "none";
+    }
+  });
+
+  const onboardPage = document.getElementById('onboard');
+  if (pageId === 'onboard') {
+    onboardPage.style.display = 'block';
+  } else {
+    onboardPage.style.display = 'none';
+  }
+
+  const navButtons = document.querySelectorAll('.bottom-nav button');
+  navButtons.forEach(btn => btn.classList.remove('active'));
+
+  const activeBtn = Array.from(navButtons).find(btn => btn.getAttribute('onclick').includes(pageId));
+  if (activeBtn) activeBtn.classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  showPage('fortunex'); // default page
+});
+
+  </script>
+  </body>
+
+  
+
+</html>
